@@ -1,13 +1,803 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fix-a-broken-mobile-layout</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>STACKD — Layout Repair</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <script type="module" src="/src/main.ts"></script>
+    </head>
+
+    <body class="bg-[#fffbf0] text-[#0a0a0a] font-[Space_Grotesk,sans-serif]">
+        <!-- ═══════════════════════════════════════════
+         NAV
+    ═══════════════════════════════════════════ -->
+        <nav
+            class="sticky top-0 z-50 bg-[#ffee00] border-b-[3px] border-[#0a0a0a]"
+        >
+            <div
+                class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3"
+            >
+                <a href="/" class="inline-flex items-center gap-2 no-underline">
+                    <span
+                        class="text-xl font-black tracking-tighter border-[3px] border-[#0a0a0a] px-3 py-1 bg-[#0a0a0a] text-[#ffee00]"
+                    >
+                        STACKD
+                    </span>
+                    <span
+                        class="text-sm font-bold uppercase tracking-widest text-[#0a0a0a] hidden sm:inline"
+                    >
+                        Layout Repair
+                    </span>
+                </a>
+                <div
+                    class="flex flex-wrap items-center gap-3 text-sm font-bold"
+                >
+                    <a
+                        href="/broken.html"
+                        class="text-[#0a0a0a] hover:underline underline-offset-2 decoration-2"
+                    >
+                        Broken Demo
+                    </a>
+                    <a
+                        href="/fixed.html"
+                        class="text-[#0a0a0a] hover:underline underline-offset-2 decoration-2"
+                    >
+                        Fixed Demo
+                    </a>
+                    <a
+                        href="https://github.com"
+                        target="_blank"
+                        rel="noopener"
+                        class="bg-[#0a0a0a] text-[#ffee00] px-3 py-1.5 border-[3px] border-[#0a0a0a] font-bold btn-hover neu-shadow-sm"
+                    >
+                        GitHub →
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+        <header class="border-b-[3px] border-[#0a0a0a] py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <!-- eyebrow -->
+                <div
+                    class="inline-flex items-center gap-2 border-[3px] border-[#0a0a0a] px-3 py-1 bg-white neu-shadow-sm mb-8"
+                >
+                    <span class="text-xs font-black uppercase tracking-widest"
+                        >Hackathon Project</span
+                    >
+                    <span class="text-xs">🏆</span>
+                </div>
+
+                <!-- headline -->
+                <h1
+                    class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter leading-none mb-6 max-w-4xl"
+                >
+                    Fix a Broken
+                    <span
+                        class="bg-[#ffee00] border-[3px] border-[#0a0a0a] px-2 inline-block"
+                    >
+                        Mobile
+                    </span>
+                    Layout
+                </h1>
+
+                <!-- sub -->
+                <p
+                    class="text-lg sm:text-xl text-[#444] max-w-2xl leading-relaxed mb-10 font-medium"
+                >
+                    Take a landing page that's completely broken on mobile.
+                    Diagnose every overflow, unwrapped flex row, and hard-coded
+                    pixel width. Then fix it — clean CSS Grid &amp; Flexbox,
+                    proper media queries, works from
+                    <strong class="text-[#0a0a0a]">320 px</strong> to
+                    <strong class="text-[#0a0a0a]">1440 px</strong>.
+                </p>
+
+                <!-- CTA row -->
+                <div class="flex flex-wrap gap-4 items-center">
+                    <a
+                        href="/broken.html"
+                        class="bg-[#ff3b30] text-white border-[3px] border-[#0a0a0a] px-6 py-3 font-bold text-base btn-hover neu-shadow"
+                    >
+                        See Broken Version
+                    </a>
+                    <a
+                        href="/fixed.html"
+                        class="bg-[#0a0a0a] text-[#ffee00] border-[3px] border-[#0a0a0a] px-6 py-3 font-bold text-base btn-hover neu-shadow-red"
+                    >
+                        See Fixed Version ✓
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════
+         BEFORE / AFTER CARDS
+    ═══════════════════════════════════════════ -->
+        <section class="py-16 sm:py-24 border-b-[3px] border-[#0a0a0a]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+                    Compare the demos
+                </h2>
+                <p class="text-[#555] font-medium mb-10 max-w-xl">
+                    Both pages contain identical content for the fictional SaaS
+                    product "STACKD". Only the CSS differs.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- BROKEN card -->
+                    <a
+                        href="/broken.html"
+                        class="group block bg-[#ff3b30] border-[3px] border-[#0a0a0a] p-8 neu-shadow btn-hover no-underline"
+                    >
+                        <div
+                            class="flex items-start justify-between gap-4 mb-6"
+                        >
+                            <span class="text-4xl">❌</span>
+                            <span
+                                class="bg-[#0a0a0a] text-white text-xs font-black uppercase tracking-widest px-2 py-1"
+                            >
+                                Before
+                            </span>
+                        </div>
+                        <h3
+                            class="text-2xl font-black text-white mb-3 tracking-tight"
+                        >
+                            Broken Layout
+                        </h3>
+                        <p
+                            class="text-white/85 font-medium text-sm leading-relaxed mb-6"
+                        >
+                            Pure CSS, zero media queries. Fixed 1200 px
+                            containers, non-wrapping flex rows, hard-coded 72 px
+                            headings, and
+                            <code class="bg-white/20 px-1 font-mono"
+                                >flex-shrink: 0</code
+                            >
+                            on every card. Resize to mobile and watch it fall
+                            apart.
+                        </p>
+                        <ul
+                            class="space-y-2 text-sm font-medium text-white/80 mb-8"
+                        >
+                            <li class="flex items-center gap-2">
+                                <span class="text-base">→</span> Horizontal
+                                scroll at &lt;1200 px
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-base">→</span> Nav overflows
+                                at 375 px
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-base">→</span> Hero columns
+                                never stack
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-base">→</span> Cards blow past
+                                the viewport
+                            </li>
+                        </ul>
+                        <span
+                            class="inline-block bg-white text-[#0a0a0a] border-[3px] border-[#0a0a0a] px-5 py-2.5 font-bold text-sm group-hover:bg-[#ffee00] transition-colors"
+                        >
+                            Open Broken Demo →
+                        </span>
+                    </a>
+
+                    <!-- FIXED card -->
+                    <a
+                        href="/fixed.html"
+                        class="group block bg-[#0a0a0a] border-[3px] border-[#0a0a0a] p-8 neu-shadow btn-hover no-underline"
+                    >
+                        <div
+                            class="flex items-start justify-between gap-4 mb-6"
+                        >
+                            <span class="text-4xl">✅</span>
+                            <span
+                                class="bg-[#ffee00] text-[#0a0a0a] text-xs font-black uppercase tracking-widest px-2 py-1"
+                            >
+                                After
+                            </span>
+                        </div>
+                        <h3
+                            class="text-2xl font-black text-[#ffee00] mb-3 tracking-tight"
+                        >
+                            Fixed Layout
+                        </h3>
+                        <p
+                            class="text-white/75 font-medium text-sm leading-relaxed mb-6"
+                        >
+                            Rebuilt with Tailwind CSS v4. Fluid max-width
+                            containers,
+                            <code class="bg-white/10 px-1 font-mono"
+                                >flex-col md:flex-row</code
+                            >
+                            stacking, CSS Grid for card grids, clamp-style
+                            responsive text, and
+                            <code class="bg-white/10 px-1 font-mono"
+                                >overflow-x: hidden</code
+                            >
+                            on the body.
+                        </p>
+                        <ul
+                            class="space-y-2 text-sm font-medium text-white/70 mb-8"
+                        >
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#ffee00] text-base">✓</span>
+                                No horizontal scroll at any width
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#ffee00] text-base">✓</span>
+                                Nav wraps gracefully on 320 px
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#ffee00] text-base">✓</span>
+                                Hero stacks on mobile
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#ffee00] text-base">✓</span>
+                                All grids reflow to single column
+                            </li>
+                        </ul>
+                        <span
+                            class="inline-block bg-[#ffee00] text-[#0a0a0a] border-[3px] border-[#ffee00] px-5 py-2.5 font-bold text-sm group-hover:border-white group-hover:bg-white transition-colors"
+                        >
+                            Open Fixed Demo →
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         WHAT WAS WRONG
+    ═══════════════════════════════════════════ -->
+        <section
+            class="py-16 sm:py-24 border-b-[3px] border-[#0a0a0a] bg-white"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row gap-12">
+                    <!-- left: intro -->
+                    <div class="md:w-2/5 flex-shrink-0">
+                        <div
+                            class="inline-block bg-[#ff3b30] text-white text-xs font-black uppercase tracking-widest px-3 py-1.5 border-[3px] border-[#0a0a0a] neu-shadow-sm mb-6"
+                        >
+                            Diagnosis
+                        </div>
+                        <h2
+                            class="text-3xl sm:text-4xl font-black tracking-tight mb-4"
+                        >
+                            What was wrong
+                        </h2>
+                        <p class="text-[#555] font-medium leading-relaxed">
+                            Eight distinct layout bugs — all caused by the same
+                            underlying pattern: pixel-locked values that assume
+                            a 1200 px+ desktop and zero adaptation for smaller
+                            viewports.
+                        </p>
+                    </div>
+
+                    <!-- right: issue list -->
+                    <ol class="md:w-3/5 space-y-4 list-none m-0 p-0">
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >1</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Fixed 1200 px container widths</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >width: 1200px</code
+                                    >
+                                    on every wrapper — overflows any viewport
+                                    narrower than 1200 px, triggering full-page
+                                    horizontal scroll.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >2</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Navbar with flex-wrap: nowrap</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Logo + nav links + CTA button sit in a
+                                    single rigid row. At 375 px the button
+                                    spills off screen and links become
+                                    unreachable.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >3</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Hero row with hard-coded column
+                                    widths</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >.hero-text: 580px</code
+                                    >
+                                    and
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >.hero-visual: 500px; flex-shrink:
+                                        0</code
+                                    >
+                                    — the two panels can never stack, so the
+                                    page is always 1140 px+ wide.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >4</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >72 px hero heading — no scaling</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    A fixed
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >font-size: 72px</code
+                                    >
+                                    causes the headline to burst out of its
+                                    container on narrow screens, adding another
+                                    overflow source.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >5</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Feature cards: 373 px × 3, no wrap</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Three
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >flex-shrink: 0</code
+                                    >
+                                    cards force a min row width of ~1143 px. On
+                                    mobile all three slide off to the right.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >6</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Testimonial cards: 576 px × 2, no
+                                    wrap</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Two locked-width cards total ~1176 px. Same
+                                    pattern — they overflow in a row on every
+                                    screen smaller than a desktop.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >7</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Pricing cards: same fixed-width flex
+                                    pattern</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Three 373 px pricing cards with
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >flex-shrink: 0</code
+                                    >
+                                    repeat the feature-section overflow bug in
+                                    the pricing section.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-[#fffbf0] neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#ff3b30] text-white font-black text-sm w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >8</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Footer: rigid space-between with
+                                    white-space: nowrap</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Logo, links, and copyright live in a single
+                                    non-wrapping flex row. On mobile, items
+                                    either overlap each other or get clipped off
+                                    screen.
+                                </span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         HOW WE FIXED IT
+    ═══════════════════════════════════════════ -->
+        <section
+            class="py-16 sm:py-24 border-b-[3px] border-[#0a0a0a] bg-[#fffbf0]"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row gap-12">
+                    <!-- left: intro -->
+                    <div class="md:w-2/5 flex-shrink-0">
+                        <div
+                            class="inline-block bg-[#00c853] text-[#0a0a0a] text-xs font-black uppercase tracking-widest px-3 py-1.5 border-[3px] border-[#0a0a0a] neu-shadow-sm mb-6"
+                        >
+                            Fix
+                        </div>
+                        <h2
+                            class="text-3xl sm:text-4xl font-black tracking-tight mb-4"
+                        >
+                            How we fixed it
+                        </h2>
+                        <p class="text-[#555] font-medium leading-relaxed">
+                            Every fix follows the same principle:
+                            <em
+                                >express dimensions as relationships, not
+                                absolutes</em
+                            >. Tailwind CSS v4 utility classes make each fix
+                            explicit and co-located with the HTML.
+                        </p>
+                    </div>
+
+                    <!-- right: fix list -->
+                    <ul class="md:w-3/5 space-y-4 list-none m-0 p-0">
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Fluid containers</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Replaced every
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >width: 1200px</code
+                                    >
+                                    with
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >max-w-6xl mx-auto px-4 sm:px-6</code
+                                    >
+                                    — content is always centered, padded, and
+                                    never wider than the viewport.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Stacking flex layouts</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    All rows become
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >flex flex-col md:flex-row</code
+                                    >
+                                    — they stack vertically by default on mobile
+                                    and switch to a row at the
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >md</code
+                                    >
+                                    (768 px) breakpoint.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >CSS Grid for multi-column card
+                                    sections</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Features, testimonials, and pricing use
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >grid grid-cols-1 md:grid-cols-2
+                                        lg:grid-cols-3</code
+                                    >
+                                    — cards auto-reflow to a single column on
+                                    mobile without any fixed sizes.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Responsive typography</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    The hero heading uses
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >text-5xl sm:text-6xl lg:text-7xl</code
+                                    >
+                                    instead of a fixed 72 px. All text stays
+                                    within its container across every
+                                    breakpoint.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Body overflow guard</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >overflow-x: hidden</code
+                                    >
+                                    on
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >body</code
+                                    >
+                                    acts as a safety net — even if an element
+                                    were to accidentally overflow, no horizontal
+                                    scrollbar ever appears.
+                                </span>
+                            </div>
+                        </li>
+
+                        <li
+                            class="border-[3px] border-[#0a0a0a] p-4 bg-white neu-shadow-sm flex gap-4 items-start"
+                        >
+                            <span
+                                class="bg-[#00c853] text-[#0a0a0a] font-black text-lg w-7 h-7 flex-shrink-0 flex items-center justify-center border-[2px] border-[#0a0a0a]"
+                                >✓</span
+                            >
+                            <div>
+                                <strong class="block font-black text-sm mb-1"
+                                    >Relative widths everywhere</strong
+                                >
+                                <span class="text-[#555] text-sm">
+                                    Fixed pixel widths on columns (580 px, 500
+                                    px…) are replaced with
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >w-full</code
+                                    >,
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >md:w-3/5</code
+                                    >, and
+                                    <code class="bg-[#f4f0e8] px-1 font-mono"
+                                        >md:w-2/5</code
+                                    >
+                                    — always a fraction of the available space,
+                                    never a pixel floor.
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         STATS STRIP
+    ═══════════════════════════════════════════ -->
+        <section class="border-b-[3px] border-[#0a0a0a] stripe-bg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-3 divide-y-[3px] sm:divide-y-0 sm:divide-x-[3px] divide-[#0a0a0a]"
+                >
+                    <div class="py-10 px-6 text-center">
+                        <div
+                            class="text-5xl font-black tracking-tighter mb-1 text-[#ff3b30]"
+                        >
+                            8
+                        </div>
+                        <div
+                            class="text-sm font-bold uppercase tracking-widest"
+                        >
+                            Layout bugs diagnosed
+                        </div>
+                    </div>
+
+                    <div class="py-10 px-6 text-center">
+                        <div
+                            class="text-5xl font-black tracking-tighter mb-1 text-[#0a0a0a]"
+                        >
+                            320→1440
+                        </div>
+                        <div
+                            class="text-sm font-bold uppercase tracking-widest"
+                        >
+                            px viewport range
+                        </div>
+                    </div>
+
+                    <div class="py-10 px-6 text-center">
+                        <div
+                            class="text-5xl font-black tracking-tighter mb-1 text-[#00c853]"
+                        >
+                            0
+                        </div>
+                        <div
+                            class="text-sm font-bold uppercase tracking-widest"
+                        >
+                            horizontal scrollbars
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         TECH USED
+    ═══════════════════════════════════════════ -->
+        <section
+            class="py-16 sm:py-20 border-b-[3px] border-[#0a0a0a] bg-[#0a0a0a] text-white"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <h2
+                    class="text-2xl sm:text-3xl font-black tracking-tight mb-8 text-[#ffee00]"
+                >
+                    Tech used
+                </h2>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="border-[3px] border-[#333] p-4 bg-[#161616]">
+                        <div class="text-2xl mb-2">⚡</div>
+                        <div class="font-black text-sm">Vite 8</div>
+                        <div class="text-xs text-white/50 mt-1">Build tool</div>
+                    </div>
+
+                    <div class="border-[3px] border-[#333] p-4 bg-[#161616]">
+                        <div class="text-2xl mb-2">🎨</div>
+                        <div class="font-black text-sm">Tailwind CSS v4</div>
+                        <div class="text-xs text-white/50 mt-1">
+                            Utility CSS (fixed version)
+                        </div>
+                    </div>
+
+                    <div class="border-[3px] border-[#333] p-4 bg-[#161616]">
+                        <div class="text-2xl mb-2">🟦</div>
+                        <div class="font-black text-sm">TypeScript</div>
+                        <div class="text-xs text-white/50 mt-1">Hub page</div>
+                    </div>
+
+                    <div class="border-[3px] border-[#333] p-4 bg-[#161616]">
+                        <div class="text-2xl mb-2">🔡</div>
+                        <div class="font-black text-sm">Space Grotesk</div>
+                        <div class="text-xs text-white/50 mt-1">
+                            Google Fonts
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+        <footer class="py-10 bg-[#0a0a0a]">
+            <div
+                class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
+            >
+                <div class="flex items-center gap-3">
+                    <span
+                        class="text-lg font-black text-[#ffee00] border-[3px] border-[#ffee00] px-3 py-1"
+                    >
+                        STACKD
+                    </span>
+                    <span class="text-white/40 text-sm font-medium"
+                        >Layout Repair</span
+                    >
+                </div>
+
+                <div
+                    class="flex flex-wrap justify-center sm:justify-end gap-6 text-sm"
+                >
+                    <a
+                        href="/broken.html"
+                        class="text-white/60 hover:text-white font-medium transition-colors"
+                        >Broken Demo</a
+                    >
+                    <a
+                        href="/fixed.html"
+                        class="text-white/60 hover:text-white font-medium transition-colors"
+                        >Fixed Demo</a
+                    >
+                    <a
+                        href="https://github.com"
+                        target="_blank"
+                        rel="noopener"
+                        class="text-white/60 hover:text-white font-medium transition-colors"
+                        >GitHub</a
+                    >
+                </div>
+
+                <p class="text-white/30 text-xs font-medium">
+                    © 2025 STACKD Inc. Hackathon Demo
+                </p>
+            </div>
+        </footer>
+    </body>
 </html>

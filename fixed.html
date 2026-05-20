@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>STACKD — Ship Projects Faster</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style type="text/tailwindcss">
+            @import "tailwindcss";
+            @theme {
+                --font-grotesk: "Space Grotesk", sans-serif;
+            }
+            body {
+                font-family: var(--font-grotesk);
+                overflow-x: hidden;
+            }
+            .neu-shadow {
+                box-shadow: 6px 6px 0 #0a0a0a;
+            }
+            .neu-shadow-sm {
+                box-shadow: 4px 4px 0 #0a0a0a;
+            }
+            .neu-shadow-red {
+                box-shadow: 5px 5px 0 #ff3b30;
+            }
+            .btn-hover:hover {
+                transform: translate(-2px, -2px);
+                box-shadow: 7px 7px 0 #0a0a0a;
+                transition: all 0.15s;
+            }
+        </style>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+
+    <body class="bg-[#FFFBF0] text-[#0A0A0A]">
+        <!-- ═══════════════════════════════════════════
+         FIXED BANNER
+    ═══════════════════════════════════════════ -->
+        <div
+            class="sticky top-0 z-50 bg-[#00C853] border-b-[3px] border-[#0A0A0A] text-white"
+        >
+            <div
+                class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 py-2"
+            >
+                <a
+                    href="/"
+                    class="text-sm font-bold underline underline-offset-2 hover:opacity-80 transition-opacity"
+                    >← Home</a
+                >
+                <span class="text-xs sm:text-sm font-bold text-center">
+                    ✅ FIXED — Works from 320px to 1440px
+                </span>
+                <a
+                    href="/broken.html"
+                    class="text-sm font-bold underline underline-offset-2 hover:opacity-80 transition-opacity"
+                    >View Broken →</a
+                >
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════════ -->
+        <header class="border-b-[3px] border-[#0A0A0A] bg-[#FFFBF0]">
+            <nav
+                class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 py-4"
+            >
+                <!-- Logo -->
+                <a
+                    href="/"
+                    class="text-2xl font-extrabold tracking-tight text-[#0A0A0A]"
+                >
+                    STACK<span class="bg-[#FFEE00] px-1">D</span>
+                </a>
+
+                <!-- Nav links — flex-wrap so they stack gracefully on small screens -->
+                <ul
+                    class="flex flex-wrap items-center gap-4 text-sm font-semibold"
+                >
+                    <li>
+                        <a
+                            href="#features"
+                            class="hover:underline underline-offset-2"
+                            >Features</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#pricing"
+                            class="hover:underline underline-offset-2"
+                            >Pricing</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#blog"
+                            class="hover:underline underline-offset-2"
+                            >Blog</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#about"
+                            class="hover:underline underline-offset-2"
+                            >About</a
+                        >
+                    </li>
+                </ul>
+
+                <!-- CTA -->
+                <a
+                    href="#pricing"
+                    class="btn-hover neu-shadow-sm inline-block bg-[#FFEE00] border-[3px] border-[#0A0A0A] px-4 py-2 text-sm font-bold text-[#0A0A0A]"
+                    >Start Free →</a
+                >
+            </nav>
+        </header>
+
+        <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Text -->
+                <div class="w-full md:w-3/5">
+                    <span
+                        class="inline-block bg-[#FF3B30] text-white text-xs font-bold px-3 py-1 border-[3px] border-[#0A0A0A] neu-shadow-sm mb-6 uppercase tracking-widest"
+                        >Now in Beta</span
+                    >
+
+                    <h1
+                        class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6"
+                    >
+                        Ship Projects<br />
+                        <span class="bg-[#FFEE00] px-2">Faster</span> Than<br />
+                        Ever
+                    </h1>
+
+                    <p
+                        class="text-base sm:text-lg text-[#0A0A0A]/70 max-w-lg mb-8 leading-relaxed"
+                    >
+                        STACKD turns chaotic project management into a clean,
+                        visual flow. Stop drowning in tickets — start shipping
+                        things that matter.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a
+                            href="#pricing"
+                            class="btn-hover neu-shadow inline-block bg-[#0A0A0A] text-[#FFFBF0] border-[3px] border-[#0A0A0A] px-6 py-3 font-bold text-sm sm:text-base"
+                            >Get Started Free →</a
+                        >
+                        <a
+                            href="#features"
+                            class="btn-hover neu-shadow inline-block bg-[#FFFBF0] text-[#0A0A0A] border-[3px] border-[#0A0A0A] px-6 py-3 font-bold text-sm sm:text-base"
+                            >See How It Works</a
+                        >
+                    </div>
+
+                    <!-- Social proof -->
+                    <p
+                        class="mt-6 text-xs sm:text-sm text-[#0A0A0A]/50 font-medium"
+                    >
+                        🚀 Trusted by
+                        <strong class="text-[#0A0A0A]">2,400+</strong> teams
+                        worldwide · No credit card needed
+                    </p>
+                </div>
+
+                <!-- Hero visual -->
+                <div
+                    class="w-full md:w-2/5 min-h-[280px] md:min-h-[400px] bg-[#00C4F4] border-[3px] border-[#0A0A0A] neu-shadow flex flex-col items-center justify-center gap-4 p-6"
+                >
+                    <div class="text-7xl sm:text-8xl">🚀</div>
+                    <div class="w-full space-y-3">
+                        <!-- Mock task cards -->
+                        <div
+                            class="bg-white border-[3px] border-[#0A0A0A] neu-shadow-sm px-4 py-2 flex items-center justify-between text-sm font-semibold"
+                        >
+                            <span>✅ Design system</span>
+                            <span
+                                class="bg-[#FFEE00] border border-[#0A0A0A] px-2 py-0.5 text-xs"
+                                >Done</span
+                            >
+                        </div>
+                        <div
+                            class="bg-white border-[3px] border-[#0A0A0A] neu-shadow-sm px-4 py-2 flex items-center justify-between text-sm font-semibold"
+                        >
+                            <span>⚡ API integration</span>
+                            <span
+                                class="bg-[#00C4F4] border border-[#0A0A0A] px-2 py-0.5 text-xs"
+                                >Active</span
+                            >
+                        </div>
+                        <div
+                            class="bg-white border-[3px] border-[#0A0A0A] neu-shadow-sm px-4 py-2 flex items-center justify-between text-sm font-semibold"
+                        >
+                            <span>🎯 Ship v1.0</span>
+                            <span
+                                class="bg-[#FF3B30] text-white border border-[#0A0A0A] px-2 py-0.5 text-xs"
+                                >Soon</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         FEATURES
+    ═══════════════════════════════════════════ -->
+        <section
+            id="features"
+            class="border-t-[3px] border-[#0A0A0A] py-16 sm:py-20"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-10 sm:mb-12">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3"
+                    >
+                        Everything you need.<br />
+                        <span class="bg-[#00C4F4] px-2"
+                            >Nothing you don't.</span
+                        >
+                    </h2>
+                    <p class="text-[#0A0A0A]/60 text-base sm:text-lg max-w-xl">
+                        Three core pillars that make STACKD the last PM tool
+                        you'll ever need.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Feature 1 -->
+                    <div
+                        class="bg-[#FFFBF0] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <div class="text-5xl mb-5">📋</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mb-3">
+                            Visual Planning
+                        </h3>
+                        <p
+                            class="text-[#0A0A0A]/65 text-sm sm:text-base leading-relaxed"
+                        >
+                            Drag-and-drop boards that map your entire roadmap at
+                            a glance. Kanban, timeline, or list — switch
+                            instantly.
+                        </p>
+                        <div class="mt-6 pt-4 border-t-[2px] border-[#0A0A0A]">
+                            <span
+                                class="text-xs font-bold bg-[#FFEE00] px-2 py-1 border border-[#0A0A0A]"
+                                >BOARDS + TIMELINES</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div
+                        class="bg-[#FFEE00] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <div class="text-5xl mb-5">⚡</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mb-3">
+                            Real-time Collab
+                        </h3>
+                        <p
+                            class="text-[#0A0A0A]/70 text-sm sm:text-base leading-relaxed"
+                        >
+                            Comment, assign, and react — all in real time. No
+                            more "did you see my email?" moments. Ever again.
+                        </p>
+                        <div class="mt-6 pt-4 border-t-[2px] border-[#0A0A0A]">
+                            <span
+                                class="text-xs font-bold bg-white px-2 py-1 border border-[#0A0A0A]"
+                                >LIVE CURSORS + CHAT</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div
+                        class="bg-[#00C4F4] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <div class="text-5xl mb-5">🎯</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mb-3">
+                            Smart Deadlines
+                        </h3>
+                        <p
+                            class="text-[#0A0A0A]/70 text-sm sm:text-base leading-relaxed"
+                        >
+                            AI-powered scheduling that adapts to your team's
+                            velocity. Miss fewer deadlines, stress less, ship
+                            more.
+                        </p>
+                        <div class="mt-6 pt-4 border-t-[2px] border-[#0A0A0A]">
+                            <span
+                                class="text-xs font-bold bg-[#FFEE00] px-2 py-1 border border-[#0A0A0A]"
+                                >AI SCHEDULING</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         TESTIMONIALS
+    ═══════════════════════════════════════════ -->
+        <section
+            class="bg-[#FF3B30] border-t-[3px] border-b-[3px] border-[#0A0A0A] py-16 sm:py-20"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-10 sm:mb-12">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3"
+                    >
+                        Teams love STACKD.
+                    </h2>
+                    <p class="text-white/70 text-base sm:text-lg">
+                        Don't take our word for it — here's what real users say.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="bg-[#FFFBF0] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <p
+                            class="text-base sm:text-lg font-semibold leading-relaxed mb-6"
+                        >
+                            "STACKD completely replaced Jira for our 12-person
+                            team. Setup took 20 minutes. We shipped our biggest
+                            feature release ever the following sprint."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl leading-none">🦊</div>
+                            <div>
+                                <p class="font-extrabold text-base">
+                                    Sarah Chen
+                                </p>
+                                <p class="text-sm text-[#0A0A0A]/60">
+                                    Engineering Lead · Fable Studio
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="bg-[#0A0A0A] border-[3px] border-[#0A0A0A] neu-shadow-red text-[#FFFBF0] p-6 sm:p-8"
+                    >
+                        <p
+                            class="text-base sm:text-lg font-semibold leading-relaxed mb-6"
+                        >
+                            "I've tried every PM tool out there. STACKD is the
+                            first one that actually gets out of your way. The
+                            visual planning alone is worth the price."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl leading-none">🐻</div>
+                            <div>
+                                <p class="font-extrabold text-base">
+                                    Marcus Rivera
+                                </p>
+                                <p class="text-sm text-[#FFFBF0]/50">
+                                    Product Manager · Grizzly Apps
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         PRICING
+    ═══════════════════════════════════════════ -->
+        <section id="pricing" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-10 sm:mb-12">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3"
+                    >
+                        Simple, honest pricing.
+                    </h2>
+                    <p class="text-[#0A0A0A]/60 text-base sm:text-lg max-w-xl">
+                        No hidden fees. No per-seat surprises. Just pick a plan
+                        and ship.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                    <!-- Free -->
+                    <div
+                        class="bg-[#FFFBF0] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <p
+                            class="text-xs font-bold uppercase tracking-widest mb-4"
+                        >
+                            Free
+                        </p>
+                        <p class="text-5xl font-extrabold mb-1">$0</p>
+                        <p class="text-sm text-[#0A0A0A]/50 mb-6">
+                            Forever free · No credit card
+                        </p>
+                        <ul class="space-y-3 text-sm mb-8">
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Up to 3 projects
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                5 team members
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Basic boards &amp; lists
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A]/30 font-bold"
+                                    >✗</span
+                                >
+                                <span class="text-[#0A0A0A]/40"
+                                    >AI scheduling</span
+                                >
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A]/30 font-bold"
+                                    >✗</span
+                                >
+                                <span class="text-[#0A0A0A]/40"
+                                    >Priority support</span
+                                >
+                            </li>
+                        </ul>
+                        <a
+                            href="#"
+                            class="btn-hover neu-shadow-sm block text-center bg-[#FFFBF0] border-[3px] border-[#0A0A0A] px-4 py-3 font-bold text-sm"
+                            >Get Started →</a
+                        >
+                    </div>
+
+                    <!-- Pro (featured) -->
+                    <div
+                        class="bg-[#FFEE00] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8 relative"
+                    >
+                        <span
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#FF3B30] text-white text-xs font-bold px-3 py-1 border-[3px] border-[#0A0A0A] whitespace-nowrap"
+                            >⭐ MOST POPULAR</span
+                        >
+                        <p
+                            class="text-xs font-bold uppercase tracking-widest mb-4"
+                        >
+                            Pro
+                        </p>
+                        <p class="text-5xl font-extrabold mb-1">$12</p>
+                        <p class="text-sm text-[#0A0A0A]/60 mb-6">
+                            per seat / month
+                        </p>
+                        <ul class="space-y-3 text-sm mb-8">
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A] font-bold">✓</span>
+                                Unlimited projects
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A] font-bold">✓</span>
+                                Unlimited members
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A] font-bold">✓</span>
+                                All board types
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A] font-bold">✓</span>
+                                AI scheduling
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#0A0A0A] font-bold">✓</span>
+                                Priority support
+                            </li>
+                        </ul>
+                        <a
+                            href="#"
+                            class="btn-hover neu-shadow block text-center bg-[#0A0A0A] text-[#FFEE00] border-[3px] border-[#0A0A0A] px-4 py-3 font-bold text-sm"
+                            >Start 14-day Trial →</a
+                        >
+                    </div>
+
+                    <!-- Team -->
+                    <div
+                        class="bg-[#FFFBF0] border-[3px] border-[#0A0A0A] neu-shadow p-6 sm:p-8"
+                    >
+                        <p
+                            class="text-xs font-bold uppercase tracking-widest mb-4"
+                        >
+                            Team
+                        </p>
+                        <p class="text-5xl font-extrabold mb-1">$49</p>
+                        <p class="text-sm text-[#0A0A0A]/50 mb-6">
+                            flat / month · up to 25 seats
+                        </p>
+                        <ul class="space-y-3 text-sm mb-8">
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Everything in Pro
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                SSO + admin panel
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Audit logs
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Custom integrations
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#00C853] font-bold">✓</span>
+                                Dedicated onboarding
+                            </li>
+                        </ul>
+                        <a
+                            href="#"
+                            class="btn-hover neu-shadow-sm block text-center bg-[#00C4F4] border-[3px] border-[#0A0A0A] px-4 py-3 font-bold text-sm"
+                            >Contact Sales →</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+        <footer
+            class="bg-[#0A0A0A] border-t-[3px] border-[#0A0A0A] text-[#FFFBF0]"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+                <div
+                    class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
+                >
+                    <!-- Logo + tagline -->
+                    <div>
+                        <p class="text-2xl font-extrabold tracking-tight mb-1">
+                            STACK<span class="bg-[#FFEE00] text-[#0A0A0A] px-1"
+                                >D</span
+                            >
+                        </p>
+                        <p class="text-sm text-[#FFFBF0]/50">
+                            Ship it. Stack it. Own it.
+                        </p>
+                    </div>
+
+                    <!-- Nav links -->
+                    <ul
+                        class="flex flex-wrap justify-center md:justify-start gap-4 sm:gap-6 text-sm font-semibold text-[#FFFBF0]/70"
+                    >
+                        <li>
+                            <a
+                                href="#features"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >Features</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#pricing"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >Pricing</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#blog"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >Blog</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#about"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >About</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >Privacy</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#"
+                                class="hover:text-[#FFEE00] transition-colors"
+                                >Terms</a
+                            >
+                        </li>
+                    </ul>
+
+                    <!-- Copyright -->
+                    <p class="text-xs text-[#FFFBF0]/40">
+                        &copy; 2025 STACKD Inc. All rights reserved.
+                    </p>
+                </div>
+
+                <!-- Bottom accent bar -->
+                <div
+                    class="mt-8 pt-6 border-t border-[#FFFBF0]/10 flex flex-wrap justify-center gap-2"
+                >
+                    <span
+                        class="bg-[#FFEE00] text-[#0A0A0A] text-xs font-bold px-2 py-1 border border-[#FFFBF0]/20"
+                        >Made with ⚡</span
+                    >
+                    <span
+                        class="bg-[#FF3B30] text-white text-xs font-bold px-2 py-1 border border-[#FFFBF0]/20"
+                        >Neubrutalism</span
+                    >
+                    <span
+                        class="bg-[#00C4F4] text-[#0A0A0A] text-xs font-bold px-2 py-1 border border-[#FFFBF0]/20"
+                        >Tailwind v4</span
+                    >
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

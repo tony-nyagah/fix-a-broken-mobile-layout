@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- NOTE: No viewport meta tag width restriction — but the CSS bugs cause overflow regardless -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STACKD — Project Management for Creative Teams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================================
+         DESIGN TOKENS & RESET
+         ============================================================ */
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --cream:  #FFFBF0;
+        --yellow: #FFEE00;
+        --red:    #FF3B30;
+        --cyan:   #00C4F4;
+        --dark:   #0A0A0A;
+        --border: 3px solid #0A0A0A;
+        --shadow-card: 6px 6px 0 #0A0A0A;
+        --shadow-btn:  5px 5px 0 #0A0A0A;
+        --shadow-cta:  4px 4px 0 #FF3B30;
+      }
+
+      html {
+        background-color: var(--cream);
+      }
+
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: var(--cream);
+        color: var(--dark);
+        line-height: 1.5;
+        /* No overflow-x: hidden — let the bugs show */
+      }
+
+      /* ============================================================
+         SHARED UTILITY
+         ============================================================ */
+      .section-title {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 12px;
+      }
+
+      .section-subtitle {
+        font-size: 18px;
+        font-weight: 400;
+        color: #444;
+        margin-bottom: 48px;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+
+      /* ============================================================
+         WARNING BANNER
+         Sticky top bar alerting that the layout is intentionally broken.
+         ============================================================ */
+      .warning-banner {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: var(--yellow);
+        border-bottom: 3px solid var(--dark);
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 14px;
+        white-space: nowrap; /* intentional here — it IS the banner */
+      }
+
+      .warning-banner a {
+        color: var(--dark);
+        text-decoration: none;
+        border-bottom: 2px solid var(--dark);
+      }
+
+      .warning-banner a:hover {
+        background-color: var(--dark);
+        color: var(--yellow);
+      }
+
+      .warning-banner .banner-center {
+        flex: 1;
+        text-align: center;
+      }
+
+
+      /* ============================================================
+         ISSUE 1 — Fixed-pixel width containers
+         All wrappers use `width: 1200px` (hard pixel, not max-width).
+         On viewports narrower than 1200px this forces horizontal scroll.
+         ============================================================ */
+      .container {
+        width: 1200px; /* ISSUE 1: should be max-width: 1200px + margin: 0 auto */
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+
+      /* ============================================================
+         NAVBAR
+         ============================================================ */
+      .navbar {
+        background-color: var(--cream);
+        border-bottom: var(--border);
+        padding: 0 24px;
+        position: sticky;
+        top: 47px; /* sits just below the warning banner */
+        z-index: 40;
+      }
+
+      /* ISSUE 2 — Navbar is fixed-width flex row with no wrapping.
+         On mobile the logo + links + button all compete for 1200px
+         of space, overflowing and causing horizontal scroll.        */
+      .navbar-inner {
+        width: 1200px; /* ISSUE 2a: fixed width */
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+
+      .nav-logo {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--dark);
+        text-decoration: none;
+        border: var(--border);
+        padding: 6px 14px;
+        background-color: var(--yellow);
+        box-shadow: var(--shadow-btn);
+      }
+
+      /* ISSUE 2b — Links will not wrap at all */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        list-style: none;
+        flex-wrap: nowrap; /* ISSUE 2b: should allow wrap or collapse to hamburger */
+      }
+
+      .nav-links a {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--dark);
+        text-decoration: none;
+        white-space: nowrap; /* ISSUE 2b: forces single-line regardless of space */
+        padding-bottom: 2px;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.15s;
+      }
+
+      .nav-links a:hover {
+        border-color: var(--dark);
+      }
+
+      .btn {
+        display: inline-block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 10px 22px;
+        border: var(--border);
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.12s, box-shadow 0.12s;
+      }
+
+      /* Hover: lifts the button */
+      .btn:hover {
+        transform: translateX(-2px) translateY(-2px);
+      }
+
+      .btn-nav {
+        background-color: var(--dark);
+        color: var(--yellow);
+        box-shadow: var(--shadow-btn);
+        white-space: nowrap; /* ISSUE 2b: nav CTA also refuses to shrink */
+      }
+
+      .btn-nav:hover {
+        box-shadow: 7px 7px 0 #0A0A0A;
+      }
+
+
+      /* ============================================================
+         HERO SECTION
+         ============================================================ */
+      .hero {
+        padding: 80px 24px 96px;
+        background-color: var(--cream);
+        border-bottom: var(--border);
+      }
+
+      /* ISSUE 3 — Hero is a flex row with both children carrying
+         hard pixel widths and flex-shrink: 0.
+         On narrow screens the two columns overflow side-by-side
+         instead of stacking vertically.                            */
+      .hero-inner {
+        width: 1200px; /* ISSUE 1 repeated for hero */
+        margin: 0 auto;
+        display: flex;           /* ISSUE 3a: flex row, never becomes column */
+        align-items: center;
+        gap: 60px;
+      }
+
+      .hero-text {
+        width: 580px;            /* ISSUE 3b: rigid pixel width */
+        flex-shrink: 0;          /* ISSUE 3b: will not shrink below 580px */
+      }
+
+      .hero-eyebrow {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background-color: var(--cyan);
+        border: var(--border);
+        padding: 4px 12px;
+        margin-bottom: 20px;
+      }
+
+      /* ISSUE 4 — 72px heading on mobile: text overflows its container
+         and looks enormous / broken on narrow screens.             */
+      .hero-text h1 {
+        font-size: 72px;         /* ISSUE 4: should scale down on mobile */
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 24px;
+      }
+
+      .hero-text h1 span {
+        background-color: var(--yellow);
+        border-bottom: var(--border);
+        padding: 0 4px;
+        display: inline;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        line-height: 1.65;
+        color: #333;
+        margin-bottom: 36px;
+        max-width: 480px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .btn-primary {
+        background-color: var(--red);
+        color: #fff;
+        box-shadow: var(--shadow-cta);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 6px 6px 0 var(--red);
+      }
+
+      .btn-secondary {
+        background-color: #fff;
+        color: var(--dark);
+        box-shadow: var(--shadow-btn);
+      }
+
+      .btn-secondary:hover {
+        box-shadow: 7px 7px 0 #0A0A0A;
+      }
+
+      /* ISSUE 3c — Hero visual: fixed width + flex-shrink 0 */
+      .hero-visual {
+        width: 500px;            /* ISSUE 3c */
+        flex-shrink: 0;          /* ISSUE 3c */
+        height: 400px;
+        background-color: var(--cyan);
+        border: var(--border);
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .hero-visual .dashboard-emoji {
+        font-size: 80px;
+        line-height: 1;
+      }
+
+      .hero-visual .dashboard-label {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        border: var(--border);
+        background-color: #fff;
+        padding: 8px 18px;
+        box-shadow: 4px 4px 0 var(--dark);
+      }
+
+      /* Decorative grid lines inside the hero visual */
+      .hero-visual::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+
+      /* ============================================================
+         FEATURES SECTION
+         ============================================================ */
+      .features {
+        padding: 96px 24px;
+        background-color: var(--cream);
+        border-bottom: var(--border);
+      }
+
+      .features .container {
+        text-align: center;
+      }
+
+      /* ISSUE 5 — Features grid uses display: flex with fixed-width
+         cards and flex-shrink: 0. On mobile all three cards sit side
+         by side in an 1119px+ wide row, causing horizontal scroll.  */
+      .features-grid {
+        display: flex;           /* ISSUE 5: should be CSS Grid or wrapped flex */
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .feature-card {
+        width: 373px;            /* ISSUE 5: hard pixel width */
+        flex-shrink: 0;          /* ISSUE 5: will never shrink */
+        background-color: #fff;
+        border: var(--border);
+        box-shadow: var(--shadow-card);
+        padding: 36px 28px;
+        text-align: left;
+        transition: transform 0.12s, box-shadow 0.12s;
+      }
+
+      .feature-card:hover {
+        transform: translateX(-2px) translateY(-2px);
+        box-shadow: 8px 8px 0 #0A0A0A;
+      }
+
+      .feature-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .feature-card h3 {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        letter-spacing: -0.4px;
+      }
+
+      .feature-card p {
+        font-size: 15px;
+        line-height: 1.65;
+        color: #444;
+      }
+
+      .feature-card .feature-tag {
+        display: inline-block;
+        margin-top: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        background-color: var(--yellow);
+        border: 2px solid var(--dark);
+        padding: 3px 10px;
+      }
+
+
+      /* ============================================================
+         TESTIMONIALS SECTION
+         ============================================================ */
+      .testimonials {
+        padding: 96px 24px;
+        background-color: var(--red); /* Bold red background */
+        border-bottom: var(--border);
+      }
+
+      .testimonials .section-title {
+        color: #fff;
+      }
+
+      .testimonials .section-subtitle {
+        color: rgba(255,255,255,0.8);
+      }
+
+      /* ISSUE 6 — Two cards at 576px each + 24px gap = 1176px.
+         On mobile both cards overflow the viewport horizontally.   */
+      .testimonials-grid {
+        display: flex;           /* ISSUE 6 */
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .testimonial-card {
+        width: 576px;            /* ISSUE 6: half of 1200px – gap */
+        flex-shrink: 0;          /* ISSUE 6 */
+        background-color: #fff;
+        border: var(--border);
+        box-shadow: var(--shadow-card);
+        padding: 36px 32px;
+      }
+
+      .testimonial-quote {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #222;
+        margin-bottom: 28px;
+        font-style: italic;
+      }
+
+      .testimonial-quote::before {
+        content: '\201C';
+        font-size: 48px;
+        line-height: 0.6;
+        display: block;
+        color: var(--red);
+        font-style: normal;
+        margin-bottom: 12px;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .author-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: var(--border);
+        background-color: var(--yellow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .author-avatar.cyan { background-color: var(--cyan); }
+
+      .author-name {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--dark);
+        letter-spacing: -0.3px;
+      }
+
+      .author-role {
+        font-size: 13px;
+        color: #666;
+        font-weight: 500;
+        margin-top: 2px;
+      }
+
+
+      /* ============================================================
+         PRICING SECTION
+         ============================================================ */
+      .pricing {
+        padding: 96px 24px;
+        background-color: var(--cream);
+        border-bottom: var(--border);
+      }
+
+      /* ISSUE 7 — Same pattern as features: three 373px fixed cards
+         with flex-shrink: 0 cause horizontal scroll on mobile.     */
+      .pricing-grid {
+        display: flex;           /* ISSUE 7 */
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .pricing-card {
+        width: 373px;            /* ISSUE 7 */
+        flex-shrink: 0;          /* ISSUE 7 */
+        background-color: #fff;
+        border: var(--border);
+        box-shadow: var(--shadow-card);
+        padding: 36px 28px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Featured pricing card gets yellow background */
+      .pricing-card.featured {
+        background-color: var(--yellow);
+        position: relative;
+      }
+
+      .pricing-card.featured::before {
+        content: '★ MOST POPULAR';
+        position: absolute;
+        top: -17px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--dark);
+        color: var(--yellow);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        padding: 4px 14px;
+        white-space: nowrap;
+        border: var(--border);
+      }
+
+      .pricing-plan-name {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        color: #666;
+      }
+
+      .pricing-card.featured .pricing-plan-name {
+        color: #333;
+      }
+
+      .pricing-price {
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+
+      .pricing-period {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+
+      .pricing-desc {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 28px;
+        padding-bottom: 28px;
+        border-bottom: 2px solid var(--dark);
+      }
+
+      .pricing-card.featured .pricing-desc {
+        border-bottom-color: var(--dark);
+        color: #333;
+      }
+
+      .pricing-features {
+        list-style: none;
+        margin-bottom: 32px;
+        flex: 1;
+      }
+
+      .pricing-features li {
+        font-size: 15px;
+        line-height: 1.5;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(10,10,10,0.1);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .pricing-features li::before {
+        content: '✓';
+        font-weight: 800;
+        color: var(--dark);
+        flex-shrink: 0;
+      }
+
+      .btn-plan {
+        width: 100%;
+        text-align: center;
+        padding: 14px 22px;
+        font-size: 16px;
+        background-color: var(--dark);
+        color: var(--cream);
+        box-shadow: var(--shadow-btn);
+      }
+
+      .btn-plan:hover {
+        box-shadow: 7px 7px 0 #0A0A0A;
+      }
+
+      .btn-plan-featured {
+        background-color: var(--red);
+        color: #fff;
+        box-shadow: var(--shadow-cta);
+      }
+
+      .btn-plan-featured:hover {
+        box-shadow: 6px 6px 0 var(--dark);
+      }
+
+
+      /* ============================================================
+         FOOTER
+         ============================================================ */
+      .footer {
+        background-color: var(--dark);
+        border-top: var(--border);
+        padding: 56px 24px;
+      }
+
+      /* ISSUE 8 — Footer uses justify-content: space-between with
+         white-space: nowrap on all children. On mobile the logo,
+         nav links, and copyright all sit in one overflowing row
+         instead of stacking vertically.                            */
+      .footer-inner {
+        width: 1200px;           /* ISSUE 1 + ISSUE 8 */
+        margin: 0 auto;
+        display: flex;           /* ISSUE 8a */
+        align-items: center;
+        justify-content: space-between; /* ISSUE 8b */
+      }
+
+      .footer-logo {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--dark);
+        text-decoration: none;
+        border: 3px solid var(--yellow);
+        background-color: var(--yellow);
+        padding: 6px 14px;
+        box-shadow: var(--shadow-btn);
+        white-space: nowrap;     /* ISSUE 8c */
+        flex-shrink: 0;
+      }
+
+      .footer-nav {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+        white-space: nowrap;     /* ISSUE 8c */
+        flex-shrink: 0;
+      }
+
+      .footer-nav a {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.75);
+        text-decoration: none;
+        transition: color 0.12s;
+        white-space: nowrap;     /* ISSUE 8c */
+      }
+
+      .footer-nav a:hover {
+        color: var(--yellow);
+      }
+
+      .footer-copy {
+        font-size: 13px;
+        color: rgba(255,255,255,0.4);
+        font-weight: 500;
+        white-space: nowrap;     /* ISSUE 8c */
+        flex-shrink: 0;
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ============================================================
+         WARNING BANNER
+         ============================================================ -->
+    <div class="warning-banner">
+      <a href="/">← Home</a>
+      <span class="banner-center">⚠️ BROKEN — Resize below 768px to see issues</span>
+      <a href="/fixed.html">View Fixed →</a>
+    </div>
+
+
+    <!-- ============================================================
+         NAVBAR
+         ============================================================ -->
+    <header class="navbar">
+      <nav class="navbar-inner">
+
+        <a href="/" class="nav-logo">STACKD</a>
+
+        <ul class="nav-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+
+        <a href="#" class="btn btn-nav">Start Free →</a>
+
+      </nav>
+    </header>
+
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero">
+      <div class="hero-inner">
+
+        <div class="hero-text">
+          <span class="hero-eyebrow">✦ Now in Public Beta</span>
+
+          <h1>Ship Projects <span>Faster</span> Than Ever</h1>
+
+          <p>
+            STACKD is the project management tool built for creative teams
+            who are done waiting. Plan, collaborate, and ship — all in one place.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Get Started Free</a>
+            <a href="#" class="btn btn-secondary">See Demo →</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="dashboard-emoji">🚀</span>
+          <span class="dashboard-label">Your dashboard, supercharged</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         FEATURES SECTION
+         ============================================================ -->
+    <section class="features">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title">Everything you need to ship</h2>
+          <p class="section-subtitle">
+            One tool. Zero excuses. Infinite creative output.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <div class="feature-card">
+            <span class="feature-icon">📋</span>
+            <h3>Visual Planning</h3>
+            <p>
+              Drag-and-drop boards, timelines, and calendars that make your roadmap
+              impossible to misread. See the whole project at a glance and never miss
+              a dependency again.
+            </p>
+            <span class="feature-tag">Boards &amp; Timelines</span>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>Real-time Collab</h3>
+            <p>
+              Edit, comment, and react live with your whole team — no refreshing,
+              no conflicts. Built-in video clips and async updates keep everyone
+              aligned across time zones.
+            </p>
+            <span class="feature-tag">Live Cursors</span>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-icon">🎯</span>
+            <h3>Smart Deadlines</h3>
+            <p>
+              AI-powered deadline suggestions based on your team's velocity. Auto-reschedules
+              cascade when something slips, so you spend less time replanning and more
+              time shipping.
+            </p>
+            <span class="feature-tag">AI-Assisted</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TESTIMONIALS SECTION
+         ============================================================ -->
+    <section class="testimonials">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title">Teams that ship love STACKD</h2>
+          <p class="section-subtitle">
+            Real words from real creative teams. We didn't make these up, promise.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              We cut our sprint planning meetings from two hours down to twenty minutes.
+              STACKD's visual boards make it obvious what's blocked, what's in-flight,
+              and what shipped — without anyone having to ask. It's the first PM tool
+              our designers actually open voluntarily.
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">🦊</div>
+              <div>
+                <div class="author-name">Sarah Chen</div>
+                <div class="author-role">Design Lead @ Pixel Co.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              As a CTO I care about velocity. STACKD's smart deadline engine paid
+              for itself in the first month — we caught a cascading slip three weeks
+              early and shipped on time for the first time in two years. Genuinely
+              could not run our eng org without it now.
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar cyan">🐻</div>
+              <div>
+                <div class="author-name">Marcus Rivera</div>
+                <div class="author-role">CTO @ BuildFast</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         PRICING SECTION
+         ============================================================ -->
+    <section class="pricing">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 class="section-title">Simple, honest pricing</h2>
+          <p class="section-subtitle">
+            No hidden fees. No "contact sales" walls. Just pick a plan and ship.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+
+          <!-- FREE -->
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Free</div>
+            <div class="pricing-price">$0</div>
+            <div class="pricing-period">per month, forever</div>
+            <p class="pricing-desc">
+              Perfect for solo creators and tiny teams just getting started.
+              No credit card required.
+            </p>
+            <ul class="pricing-features">
+              <li>Up to 3 projects</li>
+              <li>5 team members</li>
+              <li>Basic boards &amp; lists</li>
+              <li>1 GB file storage</li>
+              <li>Community support</li>
+            </ul>
+            <a href="#" class="btn btn-plan">Get Started Free</a>
+          </div>
+
+          <!-- PRO (featured) -->
+          <div class="pricing-card featured">
+            <div class="pricing-plan-name">Pro</div>
+            <div class="pricing-price">$19</div>
+            <div class="pricing-period">per seat / month</div>
+            <p class="pricing-desc">
+              The sweet spot for growing creative teams that need to move fast
+              without breaking things.
+            </p>
+            <ul class="pricing-features">
+              <li>Unlimited projects</li>
+              <li>Unlimited members</li>
+              <li>Timelines &amp; Gantt views</li>
+              <li>50 GB file storage</li>
+              <li>Smart Deadlines AI</li>
+              <li>Priority email support</li>
+            </ul>
+            <a href="#" class="btn btn-plan btn-plan-featured">Start Pro Trial →</a>
+          </div>
+
+          <!-- TEAM -->
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Team</div>
+            <div class="pricing-price">$49</div>
+            <div class="pricing-period">per seat / month</div>
+            <p class="pricing-desc">
+              Built for agencies and studios that need SSO, audit logs, and
+              white-glove onboarding.
+            </p>
+            <ul class="pricing-features">
+              <li>Everything in Pro</li>
+              <li>SSO &amp; SAML 2.0</li>
+              <li>Audit logs</li>
+              <li>500 GB file storage</li>
+              <li>Custom integrations</li>
+              <li>Dedicated success manager</li>
+            </ul>
+            <a href="#" class="btn btn-plan">Talk to Sales →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="footer">
+      <div class="footer-inner">
+
+        <a href="/" class="footer-logo">STACKD</a>
+
+        <ul class="footer-nav">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+
+        <span class="footer-copy">© 2025 STACKD Inc.</span>
+
+      </div>
+    </footer>
+
+  </body>
+</html>
+""
